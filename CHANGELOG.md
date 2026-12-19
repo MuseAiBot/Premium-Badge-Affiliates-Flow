@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Premium Badge Flow are recorded here.
+All notable changes to Premium Badge Affiliates Flow are recorded here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
 ## [Unreleased]
@@ -17,7 +17,7 @@ Format follows Keep a Changelog; versions follow Semantic Versioning.
 
 ### Added
 - Repository founded on Git-FED's order (Dec 19, 2026): badgification +
-  premiumification named as one workflow, the Premium Badge Flow.
+  premiumification named as one workflow, the Premium Badge Affiliates Flow.
 - README with original badge artwork first: hero banner, five-stage flow
   diagram, premium badge set, rarity strip (regenerable via
   `tools/generate-art.py`).
