@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference the Premium Badge Flow workflow or catalog, please cite it as below."
+title: "Premium Badge Flow"
+abstract: >-
+  Badgification + premiumification as one workflow: free badges,
+  achievements, free trial, premium badges, and subscriber/donator
+  conversion across the FED product surfaces. 134 badges (125 free,
+  9 premium), one profile, one XP ledger, one checkout.
+type: software
+authors:
+  - name: "Git-FED"
+version: "0.1.0"
+date-released: "2026-12-19"
+license: MIT
+keywords:
+  - badges
+  - achievements
+  - gamification
+  - premium
+  - subscription
+  - fedpromptly
