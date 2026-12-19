@@ -1,4 +1,4 @@
-# Premium Badge Flow — Docs
+# Premium Badge Affiliates Flow — Docs
 
 Specification home for the workflow Git-FED named on Dec 19, 2026:
 badgification + premiumification as one flow whose purpose is to spark
