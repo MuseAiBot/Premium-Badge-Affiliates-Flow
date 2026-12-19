@@ -1,0 +1,12 @@
+# GitHub Sponsors / funding configuration
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+github: [FED-OS]                 # https://github.com/sponsors/FED-OS
+ko_fi: fedpromptly               # https://ko-fi.com/fedpromptly
+patreon: fedpromptly             # https://www.patreon.com/cw/fedpromptly
+buy_me_a_coffee: fedpromptly     # https://buymeacoffee.com/fedpromptly
+thanks_dev: u/gh/git-fed         # https://thanks.dev/u/gh/git-fed
+
+custom:
+  - https://www.fedpromptly.com/aid
+  - https://discord.gg/Jm4XStx4Pf
