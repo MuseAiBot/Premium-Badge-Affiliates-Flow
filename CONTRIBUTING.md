@@ -1,6 +1,6 @@
 # Contributing
 
-Premium Badge Flow is Git-FED's workflow. Contributions are welcome as
+Premium Badge Affiliates Flow is Git-FED's workflow. Contributions are welcome as
 proposals; Git-FED approves what ships, and every premium badge name.
 
 ## Ground rules (non-negotiable)
