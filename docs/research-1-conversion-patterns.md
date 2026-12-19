@@ -1,4 +1,4 @@
-# Premium Badge Flow — Research 1: Conversion Patterns
+# Premium Badge Affiliates Flow — Research 1: Conversion Patterns
 
 Research worker 1, 2026-12-19. Scope: how successful products combine free
 achievements, free trials, premium tiers, and donor/subscriber badges without
@@ -244,7 +244,7 @@ earned lane stays earnable at $0.
     catalog, badges read as a sales funnel and free users (the audience that
     makes badges worth showing) leave.
 
-## Application to the Premium Badge Flow
+## Application to the Premium Badge Affiliates Flow
 
 - Keep the existing catalog split: free earned badges free forever and
   permanent; the small premium set must be named/styled as membership/
