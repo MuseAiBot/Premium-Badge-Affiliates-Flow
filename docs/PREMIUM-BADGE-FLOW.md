@@ -764,3 +764,53 @@ a gate pass; the main agent re-checks live at delivery.
 The Premium Badge Flow in one line for the wall: **earn it free, show it
 proud, try premium, subscribe at the one shop, donate if you believe —
 and money never fakes the earning.**
+
+## 13. Affiliate Program and Referral System (Git-FED add, Dec 19 2026 11:38 EST)
+
+Referrals are a sixth station in the flow: Earn, Show, Try, Subscribe, Donate/Stay, **Refer**.
+Every member gets a referral link and code tied to their profile. Sharing earns
+achievements and badges; paying subscribers brought in earn affiliate standing.
+Commission rates, cookie window, and payout threshold are Git-FED price decisions,
+marked pending, never invented here.
+
+### Referral achievements and badges (new catalog family: Referral)
+Earned only from verified, distinct, paying or genuinely active referrals.
+Self-referral, alt accounts, and refunded or charged-back subscriptions never count.
+
+| Badge | Unlock rule | Tier | XP |
+|---|---|---|---|
+| FIRST INVITE | 1 verified referral signup | Bronze | 25 |
+| CONNECTOR | 5 verified referral signups | Bronze | 50 |
+| RECRUITER | 10 verified referral signups | Silver | 100 |
+| AMBASSADOR | 25 verified referrals, at least 5 paying | Silver | 200 |
+| AFFILIATE | First verified paying referral that survives refund window | Silver | 150 |
+| TOP AFFILIATE | 10 verified paying referrals | Gold | 400 |
+| FED EVANGELIST | 50 verified referrals, at least 25 paying | Gold | 750 |
+| LEGENDARY REFERRER | 100 verified paying referrals | Gold, Legendary rarity | 1500 |
+
+Free badges stay free and permanent. Affiliate standing is separate from earned
+achievement: commission never buys XP, levels, or achievement badges.
+
+### Affiliate tiers
+1. Member: referral link, achievements, no commission until first paying referral.
+2. Affiliate: verified paying referrals, commission on subscription through the one
+   FedPromptly shop checkout, rate pending Git-FED decision.
+3. Ambassador: higher verified volume, recognition perks, rate pending.
+4. Partner: capped, hand-approved by Git-FED, custom terms only by his order.
+
+### Rules
+- One checkout: all referral sales close at www.fedpromptly.com/shop. No second
+  checkout, no affiliate-side payment collection, no cash handling by affiliates.
+- Attribution: referral code at signup and checkout, last-click window pending
+  Git-FED decision, one referrer per customer, no attribution stealing or
+  cookie stuffing, no bidding on FedPromptly brand terms without his approval.
+- Anti-fraud: self-referral banned, alt-account rings frozen pending review,
+  refunds and chargebacks claw back commission and referral counts, trial abuse
+  referrals do not count until paid and past refund window, spam promotion
+  (unsolicited bulk, misleading claims, fake reviews) ends affiliate standing.
+- Payouts only through the one shop system, threshold and schedule pending
+  Git-FED decision, tax forms required before payout where law requires.
+- Disclosure: affiliates must disclose they earn commission, FTC style, plain
+  language, every post and page.
+- Revocation: affiliate standing can be revoked for fraud with notice and appeal;
+  honestly earned referral badges stay unless the referrals themselves were fake.
