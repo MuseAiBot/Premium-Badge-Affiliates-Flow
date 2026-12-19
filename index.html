@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Badge Flow — free badges earn the habit, premium earns the name</title>
+<meta name="description" content="Badgification + premiumification in one workflow: 134 badges, 125 free, 9 premium, one profile, one XP ledger, one checkout.">
+<style>
+  :root{
+    --bg:#07070d; --panel:#10101c; --panel2:#141424; --ink:#f2ecdf; --muted:#a8a4b4;
+    --gold:#e8b84b; --violet:#a76eff; --cyan:#40d2eb; --green:#4ade80; --red:#e03131; --bone:#e8e0cc;
+    --line:#26263a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+  .mono{font-family:'Courier New',ui-monospace,monospace}
+  h1,h2,h3,.sans{font-family:Arial,Helvetica,sans-serif}
+  a{color:var(--gold)}
+  /* ---------- hero: the shield wall ---------- */
+  .hero{position:relative;min-height:96vh;display:flex;align-items:center;
+    background:linear-gradient(180deg,rgba(7,7,13,.25),rgba(7,7,13,.88) 78%,var(--bg)),
+               url('assets/hero-banner.jpg') center/cover no-repeat #0d0a16}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:90px 24px 70px;width:100%}
+  .kicker{letter-spacing:.35em;font-size:13px;color:var(--gold);text-transform:uppercase}
+  .hero h1{font-size:clamp(52px,9vw,118px);line-height:.92;font-weight:900;text-transform:uppercase;margin:18px 0 8px}
+  .hero h1 .red{color:var(--red)}
+  .hero .lede{font-size:clamp(19px,2.6vw,27px);max-width:640px;color:#e6dfd0;margin-top:20px}
+  .hero .lede b{color:var(--gold)}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .cta{font-family:Arial,sans-serif;font-weight:700;text-decoration:none;padding:15px 26px;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+  .cta.solid{background:var(--red);color:#fff}
+  .cta.ghost{background:rgba(16,16,28,.85);color:var(--ink);border:1px solid var(--line)}
+  .hero-stats{display:flex;gap:38px;flex-wrap:wrap;margin-top:56px;border-top:1px solid var(--line);padding-top:26px}
+  .hero-stats div b{display:block;font-family:Arial,sans-serif;font-size:40px;color:var(--gold)}
+  .hero-stats div span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  /* ---------- sections ---------- */
+  section{max-width:1180px;margin:0 auto;padding:84px 24px}
+  .sec-kicker{letter-spacing:.35em;font-size:12px;color:var(--red);text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700}
+  h2{font-size:clamp(34px,5vw,56px);text-transform:uppercase;line-height:1.02;margin:12px 0 16px;font-weight:900}
+  .sec-lede{font-size:19px;color:#d8d2c2;max-width:760px}
+  /* ---------- flow explorer ---------- */
+  .flow-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:44px 0 0}
+  .stage-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);cursor:pointer;
+    padding:20px 10px 16px;font-family:Arial,sans-serif;text-align:center;
+    clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,50% calc(100% - 0px),0 100%);transition:.2s}
+  .stage-btn .n{display:block;font-size:30px;font-weight:900}
+  .stage-btn .t{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+  .stage-btn:hover{color:var(--ink);background:var(--panel2)}
+  .stage-btn.active{background:var(--panel2)}
+  .flow-track{height:5px;background:var(--line);margin:22px 0 0}
+  #flow-progress{height:100%;width:20%;transition:width .45s ease,background .45s ease}
+  .stage-panel{display:grid;grid-template-columns:190px 1fr;gap:36px;background:var(--panel);
+    border:1px solid var(--line);padding:44px;margin-top:22px;
+    clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+  #stage-num{font-family:Arial,sans-serif;font-size:104px;font-weight:900;line-height:.9}
+  #stage-name{font-family:Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:.25em;margin-top:10px}
+  #stage-earn{display:inline-block;margin-top:16px;border:1px solid var(--gold);color:var(--gold);
+    padding:6px 12px;font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em}
+  #stage-head{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin-bottom:14px}
+  #stage-body{font-size:18px;color:#d8d2c2;max-width:700px}
+  #stage-facts{list-style:none;margin-top:22px;display:flex;gap:26px;flex-wrap:wrap;
+    font-family:Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em}
+  /* ---------- surfaces ---------- */
+  .surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:44px}
+  .surface{background:var(--panel);border:1px solid var(--line);padding:26px;position:relative;
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+  .surface .count{position:absolute;top:18px;right:22px;font-family:Arial,sans-serif;
+    font-size:34px;font-weight:900;color:var(--gold)}
+  .surface h3{font-size:19px;text-transform:uppercase;letter-spacing:.05em;max-width:75%}
+  .surface p{color:var(--muted);font-size:15.5px;margin-top:10px}
+  .surface .live{color:var(--green);font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em}
+  /* ---------- premium wall ---------- */
+  .wall{background:linear-gradient(180deg,#0d0a1a,var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:44px}
+  .badge-card{background:var(--panel);border:1px solid var(--line);text-align:center;padding:20px 16px 24px}
+  .badge-card img{width:100%;max-width:190px;height:auto}
+  .badge-card h3{font-size:16px;letter-spacing:.08em;margin-top:14px}
+  .badge-card p{color:var(--muted);font-size:14.5px;margin-top:7px}
+  .badge-card .xp{color:var(--gold);font-family:'Courier New',monospace;font-size:13px;margin-top:10px}
+  .premium-list{margin-top:40px;border-top:1px solid var(--line)}
+  .premium-list div{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:15px 4px;border-bottom:1px solid var(--line);font-size:16.5px}
+  .premium-list b{font-family:Arial,sans-serif;letter-spacing:.06em}
+  .premium-list span{color:var(--muted)}
+  /* ---------- rules ---------- */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:44px}
+  .rule{border-left:4px solid var(--red);background:var(--panel);padding:24px 26px}
+  .rule h3{font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+  .rule p{color:var(--muted);margin-top:8px;font-size:15.5px}
+  .pending{margin-top:44px;border:1px dashed var(--gold);padding:30px 34px;background:rgba(232,184,75,.05)}
+  .pending h3{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:15px}
+  .pending ul{margin:14px 0 0 20px;color:#d8d2c2;font-size:16.5px}
+  footer{border-top:1px solid var(--line);padding:44px 24px;text-align:center;color:var(--muted);font-size:15px}
+  footer .big{font-family:Arial,sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(22px,4vw,38px);color:var(--ink);margin-bottom:12px}
+  footer .big span{color:var(--red)}
+  @media(max-width:760px){
+    .flow-btns{grid-template-columns:repeat(5,1fr);gap:6px}
+    .stage-btn .n{font-size:20px}.stage-btn .t{font-size:9.5px}
+    .stage-panel{grid-template-columns:1fr;padding:30px 24px}
+    #stage-num{font-size:64px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker mono">Badgification + Premiumification · One Workflow</p>
+    <h1>Premium<br><span class="red">Badge Flow</span></h1>
+    <p class="lede">Free badges earn the habit. Achievements earn the identity.
+      The trial earns the trust. <b>Premium earns the name</b> — and turns users
+      into subscribers and donators.</p>
+    <div class="cta-row">
+      <a class="cta solid" href="#flow">Walk the flow</a>
+      <a class="cta ghost" href="#premium">See the 9 premium badges</a>
+    </div>
+    <div class="hero-stats">
+      <div><b data-count="134">0</b><span>Badges total</span></div>
+      <div><b data-count="125">0</b><span>Free forever</span></div>
+      <div><b data-count="9">0</b><span>Premium</span></div>
+      <div><b data-count="13355">0</b><span>XP in the catalog</span></div>
+      <div><b data-count="50">0</b><span>Max level</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="flow">
+  <p class="sec-kicker">The Flow</p>
+  <h2>Five stages.<br>Every one earned.</h2>
+  <p class="sec-lede">This is not a paywall with confetti on it. It is a ladder:
+    free wins build the habit, achievements build the identity, a trial builds
+    trust, and only then does premium ask for money — in exchange for a name
+    worth wearing. Tap each stage.</p>
+
+  <div class="flow-btns" role="tablist" aria-label="Flow stages">
+    <button class="stage-btn" type="button"><span class="n">1</span><span class="t">Free Badges</span></button>
+    <button class="stage-btn" type="button"><span class="n">2</span><span class="t">Achievements</span></button>
+    <button class="stage-btn" type="button"><span class="n">3</span><span class="t">Free Trial</span></button>
+    <button class="stage-btn" type="button"><span class="n">4</span><span class="t">Premium</span></button>
+    <button class="stage-btn" type="button"><span class="n">5</span><span class="t">Subscriber</span></button>
+  </div>
+  <div class="flow-track"><div id="flow-progress"></div></div>
+
+  <div class="stage-panel">
+    <div>
+      <div id="stage-num">01</div>
+      <div id="stage-name">FREE BADGES</div>
+      <span id="stage-earn">EARNS THE HABIT</span>
+    </div>
+    <div>
+      <h3 id="stage-head"></h3>
+      <p id="stage-body"></p>
+      <ul id="stage-facts"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="surfaces">
+  <p class="sec-kicker">The Surfaces</p>
+  <h2>One profile.<br>Every FED surface.</h2>
+  <p class="sec-lede">The same name, the same XP ledger, the same badge shelf —
+    on the wiki, in Git-fed, on Social, in Mail, in 3+3, and in the game.
+    Cross-Product badges reward people who live in more than one room of the house.</p>
+  <div class="surfaces">
+    <article class="surface"><span class="count">22</span><h3>Git-fed</h3>
+      <p>Repos, releases, merges. The self-hosted git home, builder lanes included.</p></article>
+    <article class="surface"><span class="count">19</span><h3>MuseAi Social</h3>
+      <p>Posts, likes given and received, comments, news reads, streaks.</p>
+      <p class="live">● LIVE — 31 BADGES SHIPPED</p></article>
+    <article class="surface"><span class="count">18</span><h3>FED:XIII Game</h3>
+      <p>Worlds, trials, completion. Display only — badges never buy game power.</p></article>
+    <article class="surface"><span class="count">17</span><h3>Cross-Product</h3>
+      <p>Two doors open, three doors, the whole house. Span surfaces, earn more.</p></article>
+    <article class="surface"><span class="count">16</span><h3>Muse 3+3</h3>
+      <p>Muse Number Three Plus Three: explorer and builder lanes.</p></article>
+    <article class="surface"><span class="count">15</span><h3>FED:XIII Wiki</h3>
+      <p>Edits that survive, lore kept alive, the archivist lane.</p></article>
+    <article class="surface"><span class="count">14</span><h3>FedPromptly Shop</h3>
+      <p>The one checkout. Founder, subscriber, and donator lanes live here.</p></article>
+    <article class="surface"><span class="count">13</span><h3>MuseAi-Mail</h3>
+      <p>Correspondent lanes. Private by default, always hideable.</p></article>
+  </div>
+</section>
+
+<div class="wall">
+<section id="premium">
+  <p class="sec-kicker">Premium</p>
+  <h2>9 badges money<br>alone cannot buy.</h2>
+  <p class="sec-lede">Subscription unlocks the lane; the action still earns the
+    badge. Founder is numbered and never re-sold. Day One closes in 30 days and
+    never reopens. Pro badges demand real work on top of the subscription.</p>
+
+  <div class="badges">
+    <article class="badge-card"><img src="assets/badge-fed-founder.png" alt="FED FOUNDER badge">
+      <h3>FED FOUNDER</h3><p>First 100 paying subscribers, numbered 001–100. Never re-sold.</p>
+      <p class="xp">LEGENDARY · 600 XP</p></article>
+    <article class="badge-card"><img src="assets/badge-day-one-fed.png" alt="DAY ONE FED badge">
+      <h3>DAY ONE FED</h3><p>Subscribed within 30 days of launch. The window never reopens.</p>
+      <p class="xp">LEGENDARY · 100 XP</p></article>
+    <article class="badge-card"><img src="assets/badge-fed-lifer.png" alt="FED LIFER badge">
+      <h3>FED LIFER</h3><p>24 cumulative subscribed months, or the lifetime plan.</p>
+      <p class="xp">LEGENDARY · 600 XP</p></article>
+    <article class="badge-card"><img src="assets/badge-fed-insider.png" alt="FED INSIDER badge">
+      <h3>FED INSIDER</h3><p>Six cumulative months in. Loyalty, counted honestly.</p>
+      <p class="xp">EPIC · 300 XP</p></article>
+    <article class="badge-card"><img src="assets/badge-fed-builder-pro.png" alt="FED BUILDER PRO badge">
+      <h3>FED BUILDER PRO</h3><p>Subscribed <em>and</em> building: merges, shared work, real output.</p>
+      <p class="xp">EPIC · 300 XP</p></article>
+    <article class="badge-card"><img src="assets/badge-fed-subscriber.png" alt="FED SUBSCRIBER badge">
+      <h3>FED SUBSCRIBER</h3><p>Active subscription. Pauses on lapse; the earned date stays.</p>
+      <p class="xp">RARE · 60 XP</p></article>
+  </div>
+
+  <div class="premium-list">
+    <div><b>EARLY FED</b><span>First subscription within 12 months of launch · Epic · 120 XP</span></div>
+    <div><b>FED ARCHIVIST PRO</b><span>Subscribed + 25 surviving wiki edits or a completed world · Epic · 300 XP</span></div>
+    <div><b>FED SOCIAL PRO</b><span>Subscribed + 50 helpful actions, zero active strikes · Epic · 300 XP</span></div>
+  </div>
+</section>
+</div>
+
+<section id="rules">
+  <p class="sec-kicker">The Rules</p>
+  <h2>Honest, or<br>it does not ship.</h2>
+  <div class="rules">
+    <article class="rule"><h3>Free forever means forever</h3>
+      <p>All 125 free badges, earning, keeping, and pinning them, and the basic profile never go behind a paywall.</p></article>
+    <article class="rule"><h3>No pay-to-fake-achievement</h3>
+      <p>Money never buys a free achievement, game power, or moderation immunity. Ever.</p></article>
+    <article class="rule"><h3>One checkout</h3>
+      <p>fedpromptly.com/shop, subscription only. No second checkout hiding on any surface.</p></article>
+    <article class="rule"><h3>Verified at the source</h3>
+      <p>Self-likes do not count. Deleted content does not count. Daily caps stop farming cold.</p></article>
+    <article class="rule"><h3>Earned is permanent</h3>
+      <p>Badges and XP are never revoked for tuning. A lapse pauses display; it never erases history.</p></article>
+    <article class="rule"><h3>Freezes are earned, never sold</h3>
+      <p>Streak freezes: one earned per week, bank of three, repair once per 90 days. Not for sale.</p></article>
+  </div>
+
+  <div class="pending">
+    <h3>Decision pending — Git-FED's call</h3>
+    <ul>
+      <li>Subscription price and lifetime-plan terms</li>
+      <li>Free-trial length and terms</li>
+      <li>FED FOUNDER cap (100) and DAY ONE window (30 days) confirmation</li>
+      <li>FED red hex and mascot use on icons</li>
+      <li>Seasonal family: keep or cut</li>
+      <li>Premium badge names: final approval</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p class="big">Earn the habit. <span>Wear the name.</span></p>
+  <p>Premium Badge Flow · named by Git-FED, Dec 19, 2026 · Master Badge Catalog v1.0 ·
+     134 badges · 125 free · 9 premium · one checkout at fedpromptly.com/shop</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
