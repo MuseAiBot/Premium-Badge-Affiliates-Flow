@@ -1,7 +1,7 @@
 # PREMIUM BADGE FLOW — Workflow Spec v1.0
 
 Git-FED order Dec 19, 2026 11:29 EST: badgification + premiumification are one
-workflow, named by Git-FED: **the Premium Badge Flow**. Badges, achievements,
+workflow, named by Git-FED: **the Premium Badge Affiliates Flow**. Badges, achievements,
 premium, free trial. Purpose, in his framing: spark payment, subscriptions,
 subscribers, donators.
 
@@ -87,7 +87,7 @@ and no amount of money ever fakes an earned achievement.
 
 ## 2. The flow, end to end
 
-The Premium Badge Flow is a loop with five stations. Each station has one
+The Premium Badge Affiliates Flow is a loop with five stations. Each station has one
 job; skipping a station breaks the loop.
 
 ```
@@ -761,7 +761,7 @@ a gate pass; the main agent re-checks live at delivery.
   completion, badge approval by any third party), no credential custody,
   no seller-held buyer accounts, ever.
 
-The Premium Badge Flow in one line for the wall: **earn it free, show it
+The Premium Badge Affiliates Flow in one line for the wall: **earn it free, show it
 proud, try premium, subscribe at the one shop, donate if you believe —
 and money never fakes the earning.**
 
