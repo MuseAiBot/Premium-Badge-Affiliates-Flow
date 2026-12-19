@@ -1,4 +1,4 @@
-![Premium Badge Flow — free badges earn the habit, premium earns the name](assets/hero-banner.jpg)
+![Premium Badge Affiliates Flow — free badges earn the habit, premium earns the name](assets/hero-banner.jpg)
 
 ![The five-stage flow: free badges, achievements, free trial, premium, subscriber/donator](assets/flow-diagram.png)
 
@@ -9,7 +9,7 @@
   <img src="assets/badge-day-one-fed.png" width="180" alt="DAY ONE FED legendary badge">
 </p>
 
-# Premium Badge Flow
+# Premium Badge Affiliates Flow
 
 **Badgification + premiumification, one workflow.** Free badges earn the habit.
 Achievements earn the identity. The free trial earns the trust. Premium earns
