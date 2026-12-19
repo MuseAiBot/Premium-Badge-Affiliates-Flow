@@ -1,4 +1,4 @@
-# Premium Badge Flow — Research 2: Technical Patterns
+# Premium Badge Affiliates Flow — Research 2: Technical Patterns
 
 Worker 2 research, 2026-12-19. Scope: badge/achievement engines, XP/levels/streaks
 anti-farming, free-trial gating, entitlement checks from ONE FedPromptly shop
