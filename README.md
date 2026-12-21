@@ -1,3 +1,5 @@
+> Status: Prototype/archive in duplicate concept group. Canonical project is cross-linked in FedPromptly catalog, this repository is preserved, never deleted.
+
 ![Premium Badge Affiliates Flow — free badges earn the habit, premium earns the name](assets/hero-banner.jpg)
 
 ![The five-stage flow: free badges, achievements, free trial, premium, subscriber/donator](assets/flow-diagram.png)
